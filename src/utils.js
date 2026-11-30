@@ -24,38 +24,41 @@ export const filtrerVelocistes = (velocistes, recherche, commune) => {
 
 export const extraireServices = (velociste) => {
     const services = []
-    // Regroupe les champs de l'API concernant la vente 
+    // Afffiche les champs de l'API concernant la vente 
     const champsVente = [
-        velociste.vente_classique_mecanique,
-        velociste.vente_classique_vae,
-        velociste.vente_cargo_mecanique,
-        velociste.vente_cargo_ae,
-        velociste.vente_pliant_mecanique,
-        velociste.vente_pliant_ae
+        velociste.vente
     ];
-    // Regroupe les champs de l'API concernant la location    
+    // Affiche les champs de l'API concernant la location    
     const champsLocation = [
-        velociste.location_classique_mecanique,
-        velociste.location_classique_vae,
-        velociste.location_cargo_mecanique,
-        velociste.location_cargo_ae,
-        velociste.location_pliant_mecanique,
-        velociste.location_pliant_ae
+        velociste.location
     ];
-    // Regroupe le champ de l'API concernant la réparation
+    // Affiche le champ de l'API concernant la réparation
     const champsReparations = [
-        velociste.reparation_hors_sav,
-        velociste.rdv_reparation
+        velociste.reparation
+    ];
+    // Affiche le champ de l'API concernant l'itinérance
+    const ChampsItinerance = [
+        velociste.itinerance
+    ];
+    // Affiche le champs de l'API concernant l'electrification
+    const ChampsElectrification = [
+        velociste.electrification
     ];
     // Ajout les champs si au moins un element correspond avec (.some())
-    if (champsVente.some((valeur) => valeur === 1)) {
+    if (champsVente.some((valeur) => valeur === "oui")) {
         services.push("Vente de vélos");
     }
-    if (champsLocation.some((valeur) => valeur === 1)) {
+    if (champsLocation.some((valeur) => valeur === "oui")) {
         services.push("Location de vélos");
     }
-    if (champsReparations.some((valeur) => valeur === 1)) {
+    if (champsReparations.some((valeur) => valeur === "oui")) {
         services.push("Réparation");
+    }
+    if (ChampsItinerance.some((valeur) => valeur === "oui")) {
+        services.push("Itinérance")
+    }
+    if (ChampsElectrification.some((valeur) => valeur === "oui")) {
+        services.push("Electrification")
     }
     return services;
 };
@@ -72,17 +75,16 @@ export const formaterDonnee = (item) => {
         nomEnseigne: item.nom_enseigne ?? "Nom manquant",
         adresse: item.adresse ?? "Adresse non renseignée",
         commune: item.commune ?? "Commune non renseignée",
-        codePostal: item.code_postal ?? "Non renseigné",
-        adresseEmail: item.mail ?? "Email non renseigné",
+        codePostal: item.code_insee ?? "Non renseigné",
         telephone: item.telephone ?? "Téléphone non renseigné",
-        lien: item.lien ?? "",
+        lien: item.lien_web ?? "site web non renseigné",
         services: extraireServices(item)
     };
 };
 
-export const recupererVelociste = async () => {
-    const url = "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_velocistes-nantes-metropole/records?limit=-1"
+export const recupererVelociste = async (url) => {
     try {
+        
         const reponse = await fetch(url);
         if (!reponse.ok) {
             throw new Error("Erreur HTTP " + reponse.status)

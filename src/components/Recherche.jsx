@@ -7,11 +7,11 @@ function Recherche({
 }) {
   return (
     <>
-      <sectiion className="barre-recherche">
-        <div className="champ-recherche">
-          <label htmlFor="recherche-velo">Rechercher un vélociste</label>
+      <section className="filtres">
+        <div className="filtre">
+          <label htmlFor="recherche-velociste">Rechercher un vélociste</label>
           <input
-            id="recherche-velo"
+            id="recherche-velociste"
             type="search"
             value={recherche}
             onChange={(event) => setRecherche(event.target.value)}
@@ -23,7 +23,7 @@ function Recherche({
           )}
         </div>
 
-        <div className="champ-commune">
+        <div className="filtre">
           <label htmlFor="filtre-commune">Filtrer par commune</label>
           <select
             id="filtre-commune"
@@ -38,7 +38,7 @@ function Recherche({
             ))}
           </select>
         </div>
-      </sectiion>
+      </section>
     </>
   );
 }

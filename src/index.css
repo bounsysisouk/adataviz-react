@@ -1,15 +1,19 @@
-/* Base et reset */
+/* =========================================
+   1. BASE ET RESET 
+   ========================================= */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   background-color: #f4f6f8;
   color: #222;
   line-height: 1.5;
 }
+
 /* En-tête */
 header {
   background-color: #174c3c;
@@ -17,56 +21,38 @@ header {
   padding: 2rem 1rem;
   text-align: center;
 }
+
 header h1 {
   margin-bottom: 0.5rem;
 }
-/* contenu prinpal */
-main {
+
+/* Conteneur principal */
+.conteneur {
   max-width: 1200px;
   margin: 2rem auto;
   padding: 0 1rem;
 }
-section {
-  margin-bottom: 2rem;
-}
-section h2 {
-  margin-bottom: 1rem;
-}
-/* Barre de recherche */
-#recherche-velociste {
-  width: 100%;
-  max-width: 500px;
-  padding: 0.9rem 1rem;
-  border: 1px solid #c8d8ce;
-  border-radius: 12px;
-  background-color: white;
-  font-size: 1rem;
-  color: #222;
-  transition:       /* Rend le changement visuel progressif */
-    border-color 0.3s,
-    box-shadow 0.3s;
-}
-/* Interaction avec le champ */
-#recherche-velociste:focus {
-  outline: none;
-  border-color: #397653;
-  box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.15);
-}
-/* disposition du conteneur */
+
+/* =========================================
+   2. BARRE DE RECHERCHE ET FILTRES
+   ========================================= */
 .filtres {
   display: flex;
   flex-direction: row;
   gap: 1rem;
   flex-wrap: wrap;
+  margin-bottom: 2rem; /* Espace sous la barre de recherche */
 }
-/* disposition des filtres */
+
 .filtre {
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  flex-basis: 300px; /* determine la taille de base avant que flexbox ne répartisse l'espace */
+  flex-basis: 300px;
+  gap: 0.5rem; /* Espace entre le label et le champ */
 }
-/* disposition des champs */
+
+/* champs de saisie */
 .filtre input,
 .filtre select {
   width: 100%;
@@ -76,42 +62,119 @@ section h2 {
   background-color: white;
   font-size: 1rem;
   color: #222;
-  transition:       /* Rend le changement visuel progressif */
+  transition:
     border-color 0.3s,
     box-shadow 0.3s;
   height: 48px;
 }
+
 .filtre select {
   appearance: none;
+  cursor: pointer;
 }
 
-/* Compteur */
+/* Focus sur les champs */
+.filtre input:focus,
+.filtre select:focus {
+  outline: none;
+  border-color: #397653;
+  box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.15);
+}
+
+/* Le bouton "Effacer" */
+.filtre button {
+  padding: 0.5rem 1rem;
+  background-color: #174c3c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: fit-content; /* Le bouton ne prend pas toute la largeur */
+}
+
+.filtre button:hover {
+  background-color: #397653;
+}
+
+/* =========================================
+   3. COMPTEUR ET MESSAGES
+   ========================================= */
 #compteur {
   margin-bottom: 1rem;
   font-weight: bold;
 }
-/* Grille des velociste */
-#liste-velocistes {
-  /* mettre les cartes en grilles */
+
+.message-vide {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  margin: 2rem 0;
+}
+
+.erreur {
+  color: #d32f2f;
+  font-weight: bold;
+  padding: 20px;
+  text-align: center;
+}
+
+/* =========================================
+   4. GRILLE ET CARTES
+   ========================================= */
+.liste-cartes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
+  
 }
-/* Carte d'un velociste */
+
 .carte-velociste {
   background-color: white;
   padding: 1.5rem;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
 }
+
 .carte-velociste h3 {
   color: #174c3c;
   margin-bottom: 1rem;
 }
+
 .carte-velociste p {
   margin-bottom: 0.5rem;
 }
+
 .carte-velociste a {
   color: #176b52;
   overflow-wrap: anywhere;
+}
+
+/* Le bouton à l'intérieur des cartes */
+.carte-velociste button {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+  
+}
+
+.carte-velociste button:hover {
+  background-color: #2980b9;
+}
+
+/* Les détails quand la carte est ouverte */
+.carte-velociste section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
 }
